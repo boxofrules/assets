@@ -433,9 +433,25 @@
       "box-of-bass": {
         "name": "Box Of Bass",
         "site": "https://plugins.boxofrules.com/plugins/box-of-bass",
-        "current": "1.2.2",
+        "current": "1.4.0",
         "latest": "products/plugins/box-of-bass/latest/",
         "versions": {
+          "1.4.0": {
+            "dir": "products/plugins/box-of-bass/1.4.0/",
+            "files": {
+              "ui.png": "the interface, main view (the hero shot on the plugin page)",
+              "ui.webp": "ui.png as webp",
+              "gallery-simple.png": "SIMPLE view",
+              "gallery-guitar.png": "GUITAR MODE",
+              "gallery-phase.png": "phase view",
+              "icon-1024.png": "the bundle icon, 1024 square (MuseHub product icon, installers)",
+              "anagram.png": "the Darkglass Anagram block",
+              "og.jpg": "og:image 1200x630 for links to the plugin page",
+              "band.jpg": "the home band backdrop on plugins.boxofrules.com",
+              "instagram-1080x1350.png": "the release post, Instagram 4:5",
+              "demo.jpg": "the walkthrough video thumbnail"
+            }
+          },
           "1.2.2": {
             "dir": "products/plugins/box-of-bass/1.2.2/",
             "files": {
