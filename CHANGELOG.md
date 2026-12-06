@@ -1,5 +1,9 @@
 # @boxofrules/assets changelog
 
+## 1.7.3 (6 Dec 2026)
+
+- **Box Of Bass 1.4.0**: `products/plugins/box-of-bass/1.4.0/` (and `latest/`). New: `ui.png` (main view), `gallery-guitar.png`, `gallery-simple.png` and `gallery-phase.png`, shot from the released 1.4.0 plug-in in LUNA with a bass DI playing (live meters and spectrum, the IMPEDANCE fader at 57 percent), at 2x (2002x1240); and `icon-1024.png`, the new 1.4 app icon. `anagram.png`, `og.jpg`, `band.jpg`, `instagram-1080x1350.png` and `demo.jpg` are carried over from 1.2.2 unchanged. Each with its `.min` and `.webp` siblings.
+
 ## 1.7.2 (24 Nov 2026)
 
 - **The plugins marks' quiet line** (James, 24 Nov: the line was so strong it made the violet hard to read). In `marks/plugins/full.svg`, `logotype.svg` and `card.svg` the amber wave keeps full strength at the sign and fades to 38 percent where it runs behind PLUGINS. Transparency, not a darker amber, so the same file works on dark and light. The violet, the letterforms, the sign and the wave's shape are unchanged; `icon.svg` has no word and is untouched, so the favicons are too. PNG, `.min` and `.webp` siblings re-exported. `tools/plugins-quiet-line.py` applies it (idempotent). The Figma mirror still shows the old line until `npm run figma` is run.
