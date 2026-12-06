@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/sournd/open-plugin-analytics/main/schema/apa.schema.json",
+  "spec": "0.1",
+  "developer": {
+    "name": "Box Of Rules",
+    "about": "Audio plugins, instruments and host add-ons.",
+    "url": "https://boxofrules.com",
+    "logo": "logo.png",
+    "accent": "#69AFBF",
+    "links": {
+      "github": "https://github.com/boxofrules",
+      "instagram": "https://instagram.com/boxofrules"
+    }
+  }
+}
