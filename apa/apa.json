@@ -6,7 +6,36 @@
       "name": "Box Of Synths",
       "description": "A synth that designs the sound you type.",
       "url": "https://boxofsynths.com",
-      "icon": "box-of-synths-icon.png"
+      "icon": "box-of-synths-icon.png",
+      "images": [
+        {
+          "file": "images/box-of-synths-main.jpg",
+          "alt": "Box Of Synths 1.0 interface.",
+          "caption": "Main view"
+        },
+        {
+          "file": "images/box-of-synths-engine.jpg",
+          "alt": "Box Of Synths with the engine open on an oscillator, the filter, envelopes, effects and level.",
+          "caption": "The engine"
+        },
+        {
+          "file": "images/box-of-synths-effects.jpg",
+          "alt": "The sOURnd effects sheet in Box Of Synths: four effects in a chain.",
+          "caption": "Effects"
+        }
+      ]
+    },
+    "focus": {
+      "name": "Focus",
+      "description": "Remove the peripherals: a free hypermono plugin, made with Goghini.",
+      "url": "https://plugins.boxofrules.com/plugins/focus",
+      "images": [
+        {
+          "file": "images/focus-main.png",
+          "alt": "The Focus interface.",
+          "caption": "Main view"
+        }
+      ]
     }
   },
   "developer": {
