@@ -1,0 +1,215 @@
+{
+  "$schema": "https://raw.githubusercontent.com/sournd/open-plugin-analytics/main/schema/apa-part.schema.json",
+  "groups": {
+    "lifecycle": {
+      "label": "Sessions",
+      "description": "Loading the plugin and opening its window."
+    },
+    "use": {
+      "label": "Use",
+      "description": "The dial, the moods, the SYS overlay and the links."
+    },
+    "health": {
+      "label": "Health",
+      "description": "How the host runs the plugin."
+    }
+  },
+  "events": {
+    "launched": {
+      "label": "Plugin loaded",
+      "description": "Focus loaded in a session, once each time the host starts it.",
+      "group": "lifecycle"
+    },
+    "first_run": {
+      "label": "First run",
+      "description": "The first time Focus ran on this computer.",
+      "group": "lifecycle",
+      "props": {
+        "to": {
+          "label": "Version"
+        }
+      }
+    },
+    "opened": {
+      "label": "Window opened",
+      "description": "Someone opened the Focus window.",
+      "group": "lifecycle",
+      "props": {
+        "instances": {
+          "label": "Open windows",
+          "description": "How many Focus windows were open at that moment, this one included.",
+          "type": "number",
+          "summary": "average"
+        }
+      }
+    },
+    "closed": {
+      "label": "Window closed",
+      "description": "Someone closed the Focus window.",
+      "group": "lifecycle",
+      "props": {
+        "seconds": {
+          "label": "Time open",
+          "type": "number",
+          "unit": "seconds",
+          "summary": "average"
+        }
+      }
+    },
+    "control_changed": {
+      "label": "Control moved",
+      "description": "Someone moved a control by hand: the REMOVE PERIPHERALS dial (0 to 100 percent) or the mood (0 QUIET, 1 CALM, 2 PRESENT, 3 DEEP). At most one a minute for each control.",
+      "group": "use",
+      "props": {
+        "control": {},
+        "value": {
+          "label": "Set to",
+          "type": "number"
+        }
+      }
+    },
+    "panel_opened": {
+      "label": "Panel opened",
+      "group": "use",
+      "props": {
+        "panel": {}
+      }
+    },
+    "panel_closed": {
+      "label": "Panel closed",
+      "group": "use",
+      "props": {
+        "panel": {},
+        "seconds": {
+          "label": "Time open",
+          "type": "number",
+          "unit": "seconds",
+          "summary": "average"
+        }
+      }
+    },
+    "link_opened": {
+      "label": "Link opened",
+      "group": "use",
+      "props": {
+        "link": {}
+      }
+    },
+    "link_click": {
+      "label": "Link opened (older builds)",
+      "description": "The same as Link opened, from builds made before Focus used the standard's name.",
+      "group": "use",
+      "props": {
+        "target": {
+          "label": "Link",
+          "values": {
+            "goghini_product": "Focus Frames on goghini.com",
+            "site": "Focus on boxofrules.com",
+            "feedback": "Feedback",
+            "survey": "Survey",
+            "docs": "Docs",
+            "privacy": "Privacy notice",
+            "update-download": "Update download"
+          }
+        }
+      }
+    },
+    "update_offered": {
+      "label": "Update check",
+      "description": "Focus checked for a newer version, at most twice a day.",
+      "group": "use",
+      "props": {
+        "found": {
+          "label": "Result",
+          "type": "number",
+          "summary": "breakdown",
+          "values": {
+            "1": "Update offered",
+            "0": "Up to date"
+          }
+        },
+        "to": {
+          "label": "Latest version"
+        }
+      }
+    },
+    "audio_context": {
+      "label": "Audio settings",
+      "description": "The host's audio settings, sent when they change.",
+      "group": "health",
+      "props": {
+        "sample_rate": {
+          "label": "Sample rate",
+          "type": "number",
+          "unit": "hz",
+          "summary": "breakdown"
+        },
+        "block_size": {
+          "label": "Block size",
+          "type": "number",
+          "unit": "samples",
+          "summary": "breakdown"
+        },
+        "channels": {
+          "label": "Channels",
+          "type": "number",
+          "summary": "breakdown"
+        },
+        "latency": {
+          "label": "Latency",
+          "type": "number",
+          "unit": "samples",
+          "summary": "breakdown"
+        }
+      }
+    },
+    "perf_sample": {
+      "label": "Performance sample",
+      "description": "Once an hour: how hard Focus works and whether audio dropped out.",
+      "group": "health",
+      "props": {
+        "cpu_pct": {
+          "label": "Processor use",
+          "type": "number",
+          "unit": "percent",
+          "summary": "average"
+        },
+        "xruns": {
+          "label": "Dropouts",
+          "type": "number",
+          "summary": "sum"
+        }
+      }
+    }
+  },
+  "props": {
+    "control": {
+      "label": "Control",
+      "type": "string",
+      "values": {
+        "amount": "Remove peripherals",
+        "mode": "Mood"
+      }
+    },
+    "panel": {
+      "label": "Panel",
+      "type": "string",
+      "values": {
+        "sys": "SYS overlay"
+      }
+    },
+    "link": {
+      "label": "Link",
+      "type": "string",
+      "values": {
+        "goghini_product": "Focus Frames on goghini.com",
+        "site": "Focus on boxofrules.com",
+        "feedback": "Feedback",
+        "survey": "Survey",
+        "docs": "Docs",
+        "privacy": "Privacy notice",
+        "update-download": "Update download"
+      }
+    }
+  }
+}

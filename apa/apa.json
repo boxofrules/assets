@@ -560,6 +560,9 @@
             }
           ]
         }
+      ],
+      "parts": [
+        "focus-events.json"
       ]
     },
     "bass-betterer": {
@@ -573,6 +576,9 @@
           "alt": "The Bass Better-er interface: nine channel strips, input, glue and output.",
           "caption": "Main view"
         }
+      ],
+      "parts": [
+        "bass-betterer-events.json"
       ]
     }
   },
