@@ -2530,7 +2530,7 @@
     "control": {
       "label": "Control",
       "type": "string",
-      "description": "Registry parameter IDs, as control_changed carries them. A macro dial is counted as macro, never by its name.",
+      "description": "Registry parameter IDs, as control_changed carries them. A macro dial arrives as Macro: and the name its card wears, so macros are not listed here; the picture counts them together.",
       "values": {
         "osc1.wave": "OSC 1 WAVE",
         "osc2.wave": "OSC 2 WAVE",
@@ -2719,8 +2719,7 @@
         "mix.pan": "MIX PAN",
         "mix.width": "MIX WIDTH",
         "mix.width_mode": "MIX WIDTH MODE",
-        "mix.limit_db": "MIX LIMITER (dB)",
-        "macro": "Macro"
+        "mix.limit_db": "MIX LIMITER (dB)"
       }
     },
     "value": {

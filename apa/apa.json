@@ -185,7 +185,7 @@
               "label": "Volume release"
             },
             {
-              "control": "macro",
+              "control": "Macro: *",
               "shape": "ellipse",
               "x": 0.0441,
               "y": 0.6657,
@@ -194,7 +194,7 @@
               "label": "Macro"
             },
             {
-              "control": "macro",
+              "control": "Macro: *",
               "shape": "ellipse",
               "x": 0.1602,
               "y": 0.6657,
@@ -203,7 +203,7 @@
               "label": "Macro"
             },
             {
-              "control": "macro",
+              "control": "Macro: *",
               "shape": "ellipse",
               "x": 0.2754,
               "y": 0.6657,
@@ -212,7 +212,7 @@
               "label": "Macro"
             },
             {
-              "control": "macro",
+              "control": "Macro: *",
               "shape": "ellipse",
               "x": 0.3915,
               "y": 0.6657,
@@ -221,7 +221,7 @@
               "label": "Macro"
             },
             {
-              "control": "macro",
+              "control": "Macro: *",
               "shape": "ellipse",
               "x": 0.5068,
               "y": 0.6657,
@@ -230,7 +230,7 @@
               "label": "Macro"
             },
             {
-              "control": "macro",
+              "control": "Macro: *",
               "shape": "ellipse",
               "x": 0.6229,
               "y": 0.6657,
