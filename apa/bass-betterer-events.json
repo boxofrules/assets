@@ -1,0 +1,40 @@
+{
+  "$schema": "https://raw.githubusercontent.com/sournd/open-plugin-analytics/main/schema/apa-part.schema.json",
+  "groups": {
+    "lifecycle": {
+      "label": "Sessions"
+    },
+    "use": {
+      "label": "Use"
+    }
+  },
+  "events": {
+    "launched": {
+      "label": "Plugin loaded",
+      "description": "Bass Better-er loaded in a session, once each time the host starts it. Bass Better-er was the beta that became Box Of Bass.",
+      "group": "lifecycle"
+    },
+    "link_opened": {
+      "label": "Link opened",
+      "description": "Someone opened one of the footer links.",
+      "group": "use",
+      "props": {
+        "link": {}
+      }
+    }
+  },
+  "props": {
+    "link": {
+      "label": "Link",
+      "type": "string",
+      "values": {
+        "instagram": "Instagram",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "spotify": "Spotify",
+        "apple-music": "Apple Music",
+        "site": "Box Of Rules website"
+      }
+    }
+  }
+}
