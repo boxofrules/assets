@@ -578,13 +578,18 @@
   },
   "developer": {
     "name": "Box Of Rules",
-    "about": "Audio plugins, instruments and host add-ons.",
+    "about": "We make audio plugins, instruments and host add-ons for bass, guitar, mixing and sound design: Box Of Bass, Picking Fingers, BR108, Focus and Box Of Synths, in your DAW and in LUNA.",
     "url": "https://boxofrules.com",
     "logo": "logo.png",
     "accent": "#69AFBF",
     "links": {
       "github": "https://github.com/boxofrules",
-      "instagram": "https://instagram.com/boxofrules"
+      "instagram": "https://instagram.com/boxofrules",
+      "youtube": "https://www.youtube.com/channel/UCorxaWgCBTGR5z7A-Njq28A",
+      "tiktok": "https://www.tiktok.com/@boxofrules",
+      "spotify": "https://open.spotify.com/artist/65zSav74IPYqtdPjdXkbSt",
+      "apple-music": "https://music.apple.com/gb/artist/box-of-rules/1824671490",
+      "ko-fi": "https://ko-fi.com/boxofrules"
     }
   }
 }
