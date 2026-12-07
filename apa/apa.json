@@ -452,6 +452,9 @@
           "alt": "The sOURnd effects sheet in Box Of Synths: four effects in a chain.",
           "caption": "Effects"
         }
+      ],
+      "parts": [
+        "box-of-synths-events.json"
       ]
     },
     "focus": {
@@ -583,8 +586,5 @@
       "github": "https://github.com/boxofrules",
       "instagram": "https://instagram.com/boxofrules"
     }
-  },
-  "parts": [
-    "box-of-synths-events.json"
-  ]
+  }
 }
