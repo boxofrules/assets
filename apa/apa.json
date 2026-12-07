@@ -11,7 +11,207 @@
         {
           "file": "images/box-of-synths-main.jpg",
           "alt": "Box Of Synths 1.0 interface.",
-          "caption": "Main view"
+          "caption": "Main view",
+          "hotspots": [
+            {
+              "control": "osc1.wave",
+              "shape": "rect",
+              "x": 0.2136,
+              "y": 0.1333,
+              "w": 0.0593,
+              "h": 0.059,
+              "label": "Oscillator 1 wave"
+            },
+            {
+              "control": "osc1.morph_to",
+              "shape": "rect",
+              "x": 0.2839,
+              "y": 0.1333,
+              "w": 0.0593,
+              "h": 0.059,
+              "label": "Oscillator 1 morph to"
+            },
+            {
+              "control": "osc1.morph",
+              "shape": "ellipse",
+              "x": 0.3593,
+              "y": 0.14,
+              "w": 0.0449,
+              "h": 0.0505,
+              "label": "Oscillator 1 morph"
+            },
+            {
+              "control": "osc1.pw",
+              "shape": "ellipse",
+              "x": 0.4288,
+              "y": 0.14,
+              "w": 0.0449,
+              "h": 0.0505,
+              "label": "Oscillator 1 pulse width"
+            },
+            {
+              "control": "osc1.octave",
+              "shape": "ellipse",
+              "x": 0.4983,
+              "y": 0.14,
+              "w": 0.0449,
+              "h": 0.0505,
+              "label": "Oscillator 1 octave"
+            },
+            {
+              "control": "osc1.detune_cents",
+              "shape": "ellipse",
+              "x": 0.5678,
+              "y": 0.14,
+              "w": 0.0449,
+              "h": 0.0505,
+              "label": "Oscillator 1 detune"
+            },
+            {
+              "control": "osc1.level",
+              "shape": "ellipse",
+              "x": 0.6398,
+              "y": 0.139,
+              "w": 0.0458,
+              "h": 0.0514,
+              "label": "Oscillator 1 level"
+            },
+            {
+              "control": "osc1.unison",
+              "shape": "ellipse",
+              "x": 0.2203,
+              "y": 0.2371,
+              "w": 0.0466,
+              "h": 0.0514,
+              "label": "Oscillator 1 unison"
+            },
+            {
+              "control": "osc1.unison_detune_cents",
+              "shape": "ellipse",
+              "x": 0.2898,
+              "y": 0.2371,
+              "w": 0.0458,
+              "h": 0.0514,
+              "label": "Oscillator 1 unison spread"
+            },
+            {
+              "control": "tune.semis",
+              "shape": "rect",
+              "x": 0.728,
+              "y": 0.2114,
+              "w": 0.2593,
+              "h": 0.019,
+              "label": "Transpose pitch"
+            },
+            {
+              "control": "sub.wave",
+              "shape": "rect",
+              "x": 0.7373,
+              "y": 0.3733,
+              "w": 0.0449,
+              "h": 0.0505,
+              "label": "Sub wave"
+            },
+            {
+              "control": "sub.octave",
+              "shape": "ellipse",
+              "x": 0.8008,
+              "y": 0.361,
+              "w": 0.0458,
+              "h": 0.0514,
+              "label": "Sub octave"
+            },
+            {
+              "control": "sub.level",
+              "shape": "ellipse",
+              "x": 0.8644,
+              "y": 0.361,
+              "w": 0.0449,
+              "h": 0.0505,
+              "label": "Sub level"
+            },
+            {
+              "control": "noise",
+              "shape": "ellipse",
+              "x": 0.928,
+              "y": 0.361,
+              "w": 0.0458,
+              "h": 0.0514,
+              "label": "Noise level"
+            },
+            {
+              "control": "glide_ms",
+              "shape": "ellipse",
+              "x": 0.7347,
+              "y": 0.4933,
+              "w": 0.0381,
+              "h": 0.0429,
+              "label": "Glide"
+            },
+            {
+              "control": "amp_env.a_ms",
+              "shape": "ellipse",
+              "x": 0.7856,
+              "y": 0.4933,
+              "w": 0.0381,
+              "h": 0.0429,
+              "label": "Volume attack"
+            },
+            {
+              "control": "amp_env.d_ms",
+              "shape": "ellipse",
+              "x": 0.8381,
+              "y": 0.4933,
+              "w": 0.0381,
+              "h": 0.0429,
+              "label": "Volume decay"
+            },
+            {
+              "control": "amp_env.s",
+              "shape": "ellipse",
+              "x": 0.889,
+              "y": 0.4933,
+              "w": 0.0381,
+              "h": 0.0429,
+              "label": "Volume sustain"
+            },
+            {
+              "control": "amp_env.r_ms",
+              "shape": "ellipse",
+              "x": 0.9407,
+              "y": 0.4933,
+              "w": 0.0381,
+              "h": 0.0429,
+              "label": "Volume release"
+            },
+            {
+              "control": "macro:bright",
+              "shape": "ellipse",
+              "x": 0.0441,
+              "y": 0.6638,
+              "w": 0.0475,
+              "h": 0.0533,
+              "label": "Macro: Bright"
+            },
+            {
+              "control": "macro:res",
+              "shape": "ellipse",
+              "x": 0.1602,
+              "y": 0.6638,
+              "w": 0.0475,
+              "h": 0.0533,
+              "label": "Macro: Res"
+            },
+            {
+              "control": "macro:sat",
+              "shape": "ellipse",
+              "x": 0.3915,
+              "y": 0.6638,
+              "w": 0.0475,
+              "h": 0.0533,
+              "label": "Macro: Saturation"
+            }
+          ]
         },
         {
           "file": "images/box-of-synths-engine.jpg",
@@ -33,7 +233,63 @@
         {
           "file": "images/focus-main.png",
           "alt": "The Focus interface.",
-          "caption": "Main view"
+          "caption": "Main view",
+          "hotspots": [
+            {
+              "control": "amount",
+              "shape": "ellipse",
+              "x": 0.3905,
+              "y": 0.5389,
+              "w": 0.2213,
+              "h": 0.1802,
+              "label": "Amount dial"
+            },
+            {
+              "control": "mode",
+              "shape": "rect",
+              "x": 0.0542,
+              "y": 0.8339,
+              "w": 0.2093,
+              "h": 0.068,
+              "label": "Mood: Quiet"
+            },
+            {
+              "control": "mode",
+              "shape": "rect",
+              "x": 0.282,
+              "y": 0.8339,
+              "w": 0.2093,
+              "h": 0.068,
+              "label": "Mood: Calm"
+            },
+            {
+              "control": "mode",
+              "shape": "rect",
+              "x": 0.5098,
+              "y": 0.8339,
+              "w": 0.2104,
+              "h": 0.068,
+              "label": "Mood: Present"
+            },
+            {
+              "control": "mode",
+              "shape": "rect",
+              "x": 0.7375,
+              "y": 0.8339,
+              "w": 0.2104,
+              "h": 0.068,
+              "label": "Mood: Deep"
+            },
+            {
+              "panel": "sys",
+              "shape": "ellipse",
+              "x": 0.9197,
+              "y": 0.0212,
+              "w": 0.0499,
+              "h": 0.0406,
+              "label": "System panel"
+            }
+          ]
         }
       ]
     }
