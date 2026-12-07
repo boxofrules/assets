@@ -185,31 +185,260 @@
               "label": "Volume release"
             },
             {
-              "control": "macro:bright",
+              "control": "macro",
               "shape": "ellipse",
               "x": 0.0441,
-              "y": 0.6638,
+              "y": 0.6657,
               "w": 0.0475,
               "h": 0.0533,
-              "label": "Macro: Bright"
+              "label": "Macro"
             },
             {
-              "control": "macro:res",
+              "control": "macro",
               "shape": "ellipse",
               "x": 0.1602,
-              "y": 0.6638,
+              "y": 0.6657,
               "w": 0.0475,
               "h": 0.0533,
-              "label": "Macro: Res"
+              "label": "Macro"
             },
             {
-              "control": "macro:sat",
+              "control": "macro",
               "shape": "ellipse",
-              "x": 0.3915,
-              "y": 0.6638,
+              "x": 0.2754,
+              "y": 0.6657,
               "w": 0.0475,
               "h": 0.0533,
-              "label": "Macro: Saturation"
+              "label": "Macro"
+            },
+            {
+              "control": "macro",
+              "shape": "ellipse",
+              "x": 0.3915,
+              "y": 0.6657,
+              "w": 0.0475,
+              "h": 0.0533,
+              "label": "Macro"
+            },
+            {
+              "control": "macro",
+              "shape": "ellipse",
+              "x": 0.5068,
+              "y": 0.6657,
+              "w": 0.0475,
+              "h": 0.0533,
+              "label": "Macro"
+            },
+            {
+              "control": "macro",
+              "shape": "ellipse",
+              "x": 0.6229,
+              "y": 0.6657,
+              "w": 0.0475,
+              "h": 0.0533,
+              "label": "Macro"
+            },
+            {
+              "control": "osc1.fm_from",
+              "shape": "ellipse",
+              "x": 0.3585,
+              "y": 0.24,
+              "w": 0.0475,
+              "h": 0.0533
+            },
+            {
+              "control": "osc1.fm_index",
+              "shape": "ellipse",
+              "x": 0.4271,
+              "y": 0.24,
+              "w": 0.0475,
+              "h": 0.0533
+            },
+            {
+              "control": "osc1.fm_env",
+              "shape": "ellipse",
+              "x": 0.4966,
+              "y": 0.24,
+              "w": 0.0475,
+              "h": 0.0533
+            },
+            {
+              "control": "osc1.ratio",
+              "shape": "ellipse",
+              "x": 0.5669,
+              "y": 0.24,
+              "w": 0.0475,
+              "h": 0.0533
+            },
+            {
+              "control": "osc1.feedback",
+              "shape": "ellipse",
+              "x": 0.6364,
+              "y": 0.24,
+              "w": 0.0475,
+              "h": 0.0533
+            },
+            {
+              "control": "tune.cents",
+              "shape": "rect",
+              "x": 0.7839,
+              "y": 0.2352,
+              "w": 0.1525,
+              "h": 0.0133
+            },
+            {
+              "control": "tune.blend",
+              "shape": "rect",
+              "x": 0.7839,
+              "y": 0.2543,
+              "w": 0.1525,
+              "h": 0.0133
+            },
+            {
+              "control": "fx.formant.on",
+              "shape": "rect",
+              "x": 0.9602,
+              "y": 0.5876,
+              "w": 0.0356,
+              "h": 0.019,
+              "label": "Formant"
+            },
+            {
+              "control": "fx.blend",
+              "shape": "rect",
+              "x": 0.7839,
+              "y": 0.6429,
+              "w": 0.1525,
+              "h": 0.0133
+            },
+            {
+              "control": "mix.gain_db",
+              "shape": "ellipse",
+              "x": 0.7415,
+              "y": 0.9057,
+              "w": 0.0373,
+              "h": 0.0419,
+              "label": "Gain"
+            },
+            {
+              "control": "mix.limit_db",
+              "shape": "ellipse",
+              "x": 0.8059,
+              "y": 0.9057,
+              "w": 0.0373,
+              "h": 0.0419,
+              "label": "Limiter"
+            },
+            {
+              "control": "mix.width",
+              "shape": "ellipse",
+              "x": 0.8703,
+              "y": 0.9057,
+              "w": 0.0373,
+              "h": 0.0419,
+              "label": "Width"
+            },
+            {
+              "event": "menu_picked",
+              "prop": "control",
+              "value": "voice_mode",
+              "shape": "rect",
+              "x": 0.8822,
+              "y": 0.0095,
+              "w": 0.0407,
+              "h": 0.019,
+              "label": "Mode"
+            },
+            {
+              "event": "menu_picked",
+              "prop": "control",
+              "value": "voice_count",
+              "shape": "rect",
+              "x": 0.9585,
+              "y": 0.0095,
+              "w": 0.0322,
+              "h": 0.019,
+              "label": "Voices"
+            },
+            {
+              "event": "studio_tab",
+              "prop": "tab",
+              "value": "current",
+              "shape": "rect",
+              "x": 0.4093,
+              "y": 0.0505,
+              "w": 0.0678,
+              "h": 0.0229,
+              "label": "Current"
+            },
+            {
+              "event": "studio_tab",
+              "prop": "tab",
+              "value": "history",
+              "shape": "rect",
+              "x": 0.4873,
+              "y": 0.0505,
+              "w": 0.0712,
+              "h": 0.0229,
+              "label": "History"
+            },
+            {
+              "event": "studio_tab",
+              "prop": "tab",
+              "value": "library",
+              "shape": "rect",
+              "x": 0.561,
+              "y": 0.0505,
+              "w": 0.0763,
+              "h": 0.0229,
+              "label": "Library"
+            },
+            {
+              "event": "studio_tab",
+              "prop": "tab",
+              "value": "preview",
+              "shape": "rect",
+              "x": 0.6373,
+              "y": 0.0505,
+              "w": 0.0644,
+              "h": 0.0229,
+              "label": "Preview"
+            },
+            {
+              "event": "macros_generate_ask",
+              "shape": "rect",
+              "x": 0.5915,
+              "y": 0.6105,
+              "w": 0.1076,
+              "h": 0.019,
+              "label": "Generate macros"
+            },
+            {
+              "event": "patch_generated",
+              "shape": "rect",
+              "x": 0.0212,
+              "y": 0.8819,
+              "w": 0.0839,
+              "h": 0.0229,
+              "label": "Generate"
+            },
+            {
+              "event": "post_added",
+              "shape": "rect",
+              "x": 0.7288,
+              "y": 0.6676,
+              "w": 0.0788,
+              "h": 0.0705,
+              "label": "Add an effect"
+            },
+            {
+              "panel": "settings",
+              "shape": "ellipse",
+              "x": 0.6771,
+              "y": 0.0095,
+              "w": 0.0203,
+              "h": 0.0229,
+              "label": "Settings"
             }
           ]
         },
@@ -288,6 +517,42 @@
               "w": 0.0499,
               "h": 0.0406,
               "label": "System panel"
+            },
+            {
+              "link": "feedback",
+              "shape": "ellipse",
+              "x": 0.0325,
+              "y": 0.947,
+              "w": 0.039,
+              "h": 0.0318,
+              "label": "Ideas"
+            },
+            {
+              "link": "survey",
+              "shape": "ellipse",
+              "x": 0.0868,
+              "y": 0.947,
+              "w": 0.039,
+              "h": 0.0318,
+              "label": "Listener survey"
+            },
+            {
+              "link": "goghini_product",
+              "shape": "rect",
+              "x": 0.1898,
+              "y": 0.947,
+              "w": 0.2256,
+              "h": 0.0318,
+              "label": "Goghini"
+            },
+            {
+              "link": "site",
+              "shape": "rect",
+              "x": 0.8514,
+              "y": 0.9382,
+              "w": 0.1247,
+              "h": 0.0512,
+              "label": "Box Of Rules site"
             }
           ]
         }
@@ -317,5 +582,8 @@
       "github": "https://github.com/boxofrules",
       "instagram": "https://instagram.com/boxofrules"
     }
-  }
+  },
+  "parts": [
+    "box-of-synths-events.json"
+  ]
 }
