@@ -1,0 +1,3509 @@
+{
+  "$schema": "https://raw.githubusercontent.com/sournd/open-plugin-analytics/main/schema/apa-part.schema.json",
+  "events": {
+    "opened": {
+      "label": "Window opened",
+      "description": "The plugin window was opened; no props."
+    },
+    "closed": {
+      "label": "Window closed",
+      "description": "The plugin window was closed; the kit works out the seconds itself, the family scale prop is dropped.",
+      "props": {
+        "seconds": {}
+      }
+    },
+    "panel_opened": {
+      "label": "Panel opened",
+      "description": "A panel, card or overlay was opened.",
+      "props": {
+        "panel": {}
+      }
+    },
+    "panel_closed": {
+      "label": "Panel closed",
+      "description": "A panel was closed, with the time it was open.",
+      "props": {
+        "panel": {},
+        "seconds": {}
+      }
+    },
+    "control_changed": {
+      "label": "Control moved",
+      "description": "A dial gesture ended on a control; one per control a minute.",
+      "props": {
+        "control": {},
+        "value": {
+          "unit": "control's own un"
+        }
+      }
+    },
+    "preset_loaded": {
+      "label": "Preset loaded",
+      "description": "A preset or rack was loaded.",
+      "props": {
+        "source": {
+          "values": {
+            "user": "Their own, a file or a link"
+          }
+        }
+      }
+    },
+    "config_snapshot": {
+      "label": "Settings snapshot",
+      "description": "An hourly picture of how the plugin is set; keys under config_snapshot_keys.",
+      "props": {
+        "fmt": {},
+        "rows": {},
+        "out": {},
+        "theme": {},
+        "ui_lang": {},
+        "r0_family": {},
+        "r1_family": {},
+        "r2_family": {},
+        "r3_family": {},
+        "r4_family": {},
+        "r5_family": {},
+        "r6_family": {},
+        "r7_family": {},
+        "r0_oscs": {},
+        "r1_oscs": {},
+        "r2_oscs": {},
+        "r3_oscs": {},
+        "r4_oscs": {},
+        "r5_oscs": {},
+        "r6_oscs": {},
+        "r7_oscs": {},
+        "r0_filter": {},
+        "r1_filter": {},
+        "r2_filter": {},
+        "r3_filter": {},
+        "r4_filter": {},
+        "r5_filter": {},
+        "r6_filter": {},
+        "r7_filter": {},
+        "r0_cutoff": {},
+        "r1_cutoff": {},
+        "r2_cutoff": {},
+        "r3_cutoff": {},
+        "r4_cutoff": {},
+        "r5_cutoff": {},
+        "r6_cutoff": {},
+        "r7_cutoff": {},
+        "r0_res": {},
+        "r1_res": {},
+        "r2_res": {},
+        "r3_res": {},
+        "r4_res": {},
+        "r5_res": {},
+        "r6_res": {},
+        "r7_res": {},
+        "r0_gain": {},
+        "r1_gain": {},
+        "r2_gain": {},
+        "r3_gain": {},
+        "r4_gain": {},
+        "r5_gain": {},
+        "r6_gain": {},
+        "r7_gain": {},
+        "r0_on": {},
+        "r1_on": {},
+        "r2_on": {},
+        "r3_on": {},
+        "r4_on": {},
+        "r5_on": {},
+        "r6_on": {},
+        "r7_on": {},
+        "rows_with_ir": {},
+        "rows_with_slots": {},
+        "macros": {},
+        "macros_off": {}
+      }
+    },
+    "key_tapped": {
+      "label": "Key tapped",
+      "description": "A key, tab, toggle or check was clicked.",
+      "props": {
+        "control": {},
+        "panel": {},
+        "on": {
+          "unit": "0/1"
+        },
+        "right": {
+          "unit": "1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "menu_picked": {
+      "label": "Menu picked",
+      "description": "An item was picked from a popup menu.",
+      "props": {
+        "control": {},
+        "choice": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "menu_closed": {
+      "label": "Menu closed",
+      "description": "A popup menu was closed with nothing picked.",
+      "props": {
+        "control": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "confirm_answered": {
+      "label": "Confirm answered",
+      "description": "A confirm card was answered.",
+      "props": {
+        "panel": {},
+        "choice": {
+          "values": {
+            "yes": "Yes",
+            "no": "No",
+            "alternative": "Alternative"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "error_shown": {
+      "label": "Error shown",
+      "description": "An error line was shown; one a minute per reason.",
+      "props": {
+        "reason": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "setting_changed": {
+      "label": "Setting changed",
+      "description": "A setting in Settings was changed.",
+      "props": {
+        "control": {},
+        "value": {},
+        "choice": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "link_click": {
+      "label": "Link click",
+      "description": "A link or social key was clicked.",
+      "props": {
+        "target": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "link_made": {
+      "label": "Link made",
+      "description": "A modulation link was made from a source to a target.",
+      "props": {
+        "source": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "target": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "how": {
+          "values": {
+            "ctrl_click": "Ctrl click",
+            "drop": "Drop",
+            "lfo_pill": "Lfo pill"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "link_toggled": {
+      "label": "Link toggled",
+      "description": "A modulation link was switched on or off.",
+      "props": {
+        "on": {
+          "unit": "0/1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "lfo_dest_pick": {
+      "label": "Lfo dest pick",
+      "description": "An LFO destination was picked.",
+      "props": {
+        "dest": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "agent_drawing": {
+      "label": "Agent drawing",
+      "description": "An agent on this machine drew waveform takes.",
+      "props": {
+        "takes": {
+          "unit": "count"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "keyboard_range": {
+      "label": "Keyboard range",
+      "description": "The on-screen keyboard range changed.",
+      "props": {
+        "low": {
+          "unit": "note"
+        },
+        "octaves": {
+          "unit": "count"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "keyboard_resized": {
+      "label": "Keyboard resized",
+      "description": "The keyboard height was changed.",
+      "props": {
+        "height": {
+          "unit": "px"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "picture_read": {
+      "label": "Picture read",
+      "description": "A picture was read for a design.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "report_draft": {
+      "label": "Report draft",
+      "description": "A report-issue draft was made.",
+      "props": {
+        "drafted": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "fresh_tray": {
+      "label": "Fresh tray",
+      "description": "The fresh-feed tray was opened or closed.",
+      "props": {
+        "open": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "eq_map": {
+      "label": "Eq map",
+      "description": "The EQ map was opened or closed.",
+      "props": {
+        "open": {
+          "unit": "0/1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "view_mode_changed": {
+      "label": "View mode changed",
+      "description": "Simple/expert view was switched.",
+      "props": {
+        "mode": {
+          "values": {
+            "simple": "Simple",
+            "expert": "Expert"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "method_picked": {
+      "label": "Method picked",
+      "description": "A designer method (provider kind) was picked.",
+      "props": {
+        "kind": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "onboarding_method": {
+      "label": "Onboarding method",
+      "description": "A designer method was picked during first-run onboarding.",
+      "props": {
+        "kind": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "provider_set": {
+      "label": "Provider set",
+      "description": "A designer provider was set.",
+      "props": {
+        "provider": {
+          "values": {
+            "OpenAI": "OpenAI",
+            "Anthropic": "Anthropic",
+            "Ollama (local)": "Ollama (local)",
+            "OpenRouter": "OpenRouter",
+            "LM Studio (local)": "LM Studio (local)",
+            "Offline designer (no AI)": "Offline designer (no AI)",
+            "Box Of Rules credits (site designer)": "Box Of Rules credits (site designer)",
+            "MCP (an agent on this machine)": "MCP (an agent on this machine)",
+            "Custom (OpenAI-compatible)": "Custom (OpenAI compatible)"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "preset_renamed": {
+      "label": "Preset renamed",
+      "description": "A preset was renamed.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "preset_starred": {
+      "label": "Preset starred",
+      "description": "A preset was starred or unstarred.",
+      "props": {
+        "on": {
+          "unit": "0/1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "dock_tab": {
+      "label": "Dock tab",
+      "description": "A dock tab was opened.",
+      "props": {
+        "tab": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "randomise": {
+      "label": "Randomise",
+      "description": "The randomise key was used.",
+      "props": {
+        "synthesis": {
+          "unit": "0/1"
+        },
+        "effects": {
+          "unit": "0/1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "granular_created": {
+      "label": "Granular created",
+      "description": "A granular row was created.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "raw_dog": {
+      "label": "Raw dog",
+      "description": "The no-AI start was chosen.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "raw_dog_wizard": {
+      "label": "Raw dog wizard",
+      "description": "The no-AI start was chosen in the wizard.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "theme_installed": {
+      "label": "Theme installed",
+      "description": "A theme file was installed.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "theme_selected": {
+      "label": "Theme selected",
+      "description": "A theme was picked.",
+      "props": {
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "appearance_selected": {
+      "label": "Appearance selected",
+      "description": "Light, dark or system appearance was picked.",
+      "props": {
+        "appearance": {
+          "values": {
+            "light": "Light",
+            "dark": "Dark",
+            "system": "System"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "cloud_library": {
+      "label": "Cloud library",
+      "description": "The cloud library switch was changed.",
+      "props": {
+        "on": {
+          "unit": "0/1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "studio_tab": {
+      "label": "Studio tab",
+      "description": "A studio page tab was opened.",
+      "props": {
+        "tab": {
+          "values": {
+            "current": "Current",
+            "history": "History",
+            "library": "Library",
+            "preview": "Preview"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "support_nudge": {
+      "label": "Support nudge",
+      "description": "The support nudge was shown or answered.",
+      "props": {
+        "action": {
+          "values": {
+            "shown": "Shown",
+            "support": "Support",
+            "later": "Later",
+            "never": "Never"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "output_panel": {
+      "label": "Output panel",
+      "description": "The output panel was opened.",
+      "props": {
+        "open": {
+          "unit": "1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "row_power": {
+      "label": "Row power",
+      "description": "A row was switched on or off.",
+      "props": {
+        "on": {
+          "unit": "0/1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "row_added": {
+      "label": "Row added",
+      "description": "A row was added.",
+      "props": {
+        "rows": {
+          "unit": "count"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "rack_generated": {
+      "label": "Rack generated",
+      "description": "A whole rack was generated.",
+      "props": {
+        "rows": {
+          "unit": "count"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "waveform_draw_applied": {
+      "label": "Waveform draw applied",
+      "description": "A drawn waveform was applied.",
+      "props": {
+        "whole_engine": {
+          "unit": "0/1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "waveform_created": {
+      "label": "Waveform created",
+      "description": "A waveform was created.",
+      "props": {
+        "version": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "engine_edited": {
+      "label": "Engine edited",
+      "description": "An engine parameter was edited.",
+      "props": {
+        "parameter": {},
+        "gesture": {
+          "values": {
+            "choice": "Choice",
+            "dial": "Dial"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "slot_filled": {
+      "label": "Slot filled",
+      "description": "A module was dropped into a slot.",
+      "props": {
+        "kind": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ref": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "slot_added": {
+      "label": "Slot added",
+      "description": "A parameter dial was added to a row.",
+      "props": {
+        "param": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "slots_added": {
+      "label": "Slots added",
+      "description": "A whole group of dials was added to a row.",
+      "props": {
+        "group": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "macro_ai_edit": {
+      "label": "Macro ai edit",
+      "description": "The chat was opened to edit a macro.",
+      "props": {
+        "macro": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "macro_detail_open": {
+      "label": "Macro detail open",
+      "description": "A macro card was opened.",
+      "props": {
+        "macro": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "macros_generate_ask": {
+      "label": "Macros generate ask",
+      "description": "Generate macros was asked for.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "post_added": {
+      "label": "Post added",
+      "description": "A post-chain effect was added.",
+      "props": {
+        "ref": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "fx_detail_open": {
+      "label": "Fx detail open",
+      "description": "An effect's detail page was opened.",
+      "props": {
+        "effect": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "analogue_voice": {
+      "label": "Analogue voice",
+      "description": "An analogue voice was picked.",
+      "props": {
+        "voice": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "chat_fullscreen": {
+      "label": "Chat fullscreen",
+      "description": "Chat full-screen was toggled.",
+      "props": {
+        "on": {
+          "unit": "0/1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "chats_side": {
+      "label": "Chats side",
+      "description": "The chats side list was opened or closed.",
+      "props": {
+        "open": {
+          "unit": "0/1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "chat_new": {
+      "label": "Chat new",
+      "description": "A new chat was started.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "chat_opened": {
+      "label": "Chat opened",
+      "description": "A chat was opened.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "option_picked": {
+      "label": "Option picked",
+      "description": "A chat option was picked.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "match_recording": {
+      "label": "Match recording",
+      "description": "A recording match was started.",
+      "props": {
+        "has_run": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "free_linked": {
+      "label": "Free linked",
+      "description": "A Free edition account link was made.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "plugin_linked": {
+      "label": "Plugin linked",
+      "description": "A site key was saved and the plugin linked.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "licence_activated": {
+      "label": "Licence activated",
+      "description": "A licence was activated.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "duplicate_prompt": {
+      "label": "Duplicate prompt",
+      "description": "The duplicate-prompt card was answered.",
+      "props": {
+        "again": {
+          "unit": "0/1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "credits_agreement": {
+      "label": "Credits agreement",
+      "description": "The credits agreement was accepted.",
+      "props": {
+        "version": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "byok_agreed": {
+      "label": "Byok agreed",
+      "description": "The own-key terms were agreed.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "terms": {
+      "label": "Terms",
+      "description": "The terms card was answered.",
+      "props": {
+        "agreed": {
+          "unit": "0/1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "packs_download": {
+      "label": "Packs download",
+      "description": "Knowledge packs were downloaded.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "draw_takes_made": {
+      "label": "Draw takes made",
+      "description": "Waveform draw takes came back.",
+      "props": {
+        "takes": {
+          "unit": "count"
+        },
+        "app": {},
+        "tokens": {},
+        "own_key": {},
+        "local": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "draw_takes_asked": {
+      "label": "Draw takes asked",
+      "description": "Waveform draw takes were asked for.",
+      "props": {
+        "tokens": {
+          "unit": "count of takes"
+        },
+        "own_key": {
+          "unit": "count of takes"
+        },
+        "local": {
+          "unit": "count of takes"
+        },
+        "words": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "random_takes": {
+      "label": "Random takes",
+      "description": "Random takes were made.",
+      "props": {
+        "intensity": {},
+        "role": {},
+        "parts": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "random_created": {
+      "label": "Random created",
+      "description": "A random sound was chosen.",
+      "props": {
+        "intensity": {
+          "values": {
+            "gentle": "Gentle",
+            "bold": "Bold",
+            "wild": "Wild"
+          }
+        },
+        "role": {
+          "values": {
+            "lead": "Lead",
+            "bass": "Bass",
+            "pad": "Pad",
+            "percussion": "Percussion",
+            "any": "Any"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "random_take_chosen": {
+      "label": "Random take chosen",
+      "description": "A random take was chosen.",
+      "props": {
+        "take": {
+          "unit": "index"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "draw_take_chosen": {
+      "label": "Draw take chosen",
+      "description": "A draw take was chosen.",
+      "props": {
+        "source": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "take": {
+          "unit": "index"
+        },
+        "of": {
+          "unit": "count"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "own_take_chosen": {
+      "label": "Own take chosen",
+      "description": "An own-AI take was chosen.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "db_take_chosen": {
+      "label": "Db take chosen",
+      "description": "A database take was chosen.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "take_chosen": {
+      "label": "Take chosen",
+      "description": "A take was chosen.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "takes_shown": {
+      "label": "Takes shown",
+      "description": "The takes screen was shown.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "takes_dismissed": {
+      "label": "Takes dismissed",
+      "description": "The takes screen was dismissed.",
+      "props": {
+        "takes": {
+          "unit": "count"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "takes_back": {
+      "label": "Takes back",
+      "description": "Back to the takes screen.",
+      "props": {
+        "takes": {
+          "unit": "count"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "takes_shown_again": {
+      "label": "Takes shown again",
+      "description": "The takes were shown again.",
+      "props": {
+        "takes": {
+          "unit": "count"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "generation_recalled": {
+      "label": "Generation recalled",
+      "description": "An earlier generation was recalled.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "preset_saved": {
+      "label": "Preset saved",
+      "description": "A preset or version was saved.",
+      "props": {
+        "type": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "design_match": {
+      "label": "Design match",
+      "description": "A database design did or did not match.",
+      "props": {
+        "matched": {
+          "unit": "0/1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "patch_generated": {
+      "label": "Patch generated",
+      "description": "A sound was generated.",
+      "props": {
+        "mode": {
+          "values": {
+            "db": "Db",
+            "database": "Database",
+            "credits": "Credits",
+            "ai": "Ai"
+          }
+        },
+        "revision": {
+          "unit": "0/1"
+        },
+        "row": {
+          "unit": "row index"
+        },
+        "family": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "generation_vote": {
+      "label": "Generation vote",
+      "description": "A thumb vote was given on a design.",
+      "props": {
+        "vote": {},
+        "reason": {
+          "values": {
+            "wrong-character": "Wrong character",
+            "wrong-era": "Wrong era",
+            "too-thin": "Too thin",
+            "too-harsh": "Too harsh",
+            "not-the-song": "Not the song",
+            "other": "Other"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "ir_loaded": {
+      "label": "Ir loaded",
+      "description": "An impulse response was loaded.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "library_sync": {
+      "label": "Library sync",
+      "description": "The cloud library was synced.",
+      "props": {
+        "ok": {
+          "unit": "0/1"
+        },
+        "reason": {
+          "values": {
+            "needs_plan": "Needs plan",
+            "full": "Full"
+          }
+        },
+        "down": {
+          "unit": "count"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "library_media": {
+      "label": "Library media",
+      "description": "Library media was uploaded.",
+      "props": {
+        "up": {
+          "unit": "count"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "note_saved": {
+      "label": "Note saved",
+      "description": "A note was saved.",
+      "props": {
+        "how": {
+          "values": {
+            "local": "Local",
+            "site": "Site"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "note_refused": {
+      "label": "Note refused",
+      "description": "A note was refused.",
+      "props": {
+        "how": {
+          "values": {
+            "local": "Local",
+            "site": "Site"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "version_review": {
+      "label": "Version review",
+      "description": "A version was reviewed.",
+      "props": {
+        "rating": {},
+        "final": {},
+        "feedback": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "feedback_nudge": {
+      "label": "Feedback nudge",
+      "description": "The feedback nudge was shown.",
+      "props": {
+        "action": {
+          "values": {
+            "shown": "Shown"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "saved_sound_preview": {
+      "label": "Saved sound preview",
+      "description": "A saved sound was previewed.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "version_flatten": {
+      "label": "Version flatten",
+      "description": "Versions were flattened.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "audition": {
+      "label": "Audition",
+      "description": "An audition was started.",
+      "props": {
+        "style": {},
+        "bars": {
+          "unit": "count"
+        },
+        "bpm": {
+          "unit": "bpm"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "stamp_earned": {
+      "label": "Stamp earned",
+      "description": "A stamp was earned.",
+      "props": {
+        "token": {
+          "unit": "0/1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "own_takes_switch": {
+      "label": "Own takes switch",
+      "description": "The own takes switch was answered.",
+      "props": {
+        "on": {
+          "unit": "0/1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "lang_selected": {
+      "label": "Lang selected",
+      "description": "A language was picked (older series).",
+      "props": {
+        "lang": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "language_change": {
+      "label": "Language change",
+      "description": "A language was picked.",
+      "props": {
+        "lang": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "studio_logo_display": {
+      "label": "Studio logo display",
+      "description": "The studio logo display mode changed.",
+      "props": {
+        "mode": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "recreate_refine_open": {
+      "label": "Recreate refine open",
+      "description": "The recreate refine panel was opened.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "recreate_refine_close": {
+      "label": "Recreate refine close",
+      "description": "The recreate refine panel was closed.",
+      "props": {
+        "kept": {},
+        "touched": {},
+        "seconds": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "granular_sample_relinked": {
+      "label": "Granular sample relinked",
+      "description": "A granular sample was relinked.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "studio_reordered": {
+      "label": "Studio reordered",
+      "description": "A studio block was reordered.",
+      "props": {
+        "block": {},
+        "position": {
+          "unit": "index"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "studio_block_column": {
+      "label": "Studio block column",
+      "description": "A studio block was moved across.",
+      "props": {
+        "block": {},
+        "right": {
+          "unit": "0/1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "studio_fold": {
+      "label": "Studio fold",
+      "description": "The macros or post block was folded.",
+      "props": {
+        "block": {
+          "values": {
+            "macros": "Macros",
+            "post": "Post"
+          }
+        },
+        "folded": {
+          "unit": "0/1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "engine_fold": {
+      "label": "Engine fold",
+      "description": "The engine block was folded.",
+      "props": {
+        "folded": {
+          "unit": "0/1"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "studio_pinned": {
+      "label": "Studio pinned",
+      "description": "A studio block was pinned (unreachable: returns early since the layout is fixed).",
+      "props": {
+        "block": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "engine_section": {
+      "label": "Engine section",
+      "description": "An engine section was opened or closed.",
+      "props": {
+        "section": {},
+        "open": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "engine_osc_open": {
+      "label": "Engine osc open",
+      "description": "An oscillator's dial page was opened.",
+      "props": {
+        "osc": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "phase_optimise": {
+      "label": "Phase optimise",
+      "description": "Oscillator phases were optimised.",
+      "props": {
+        "mask": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "preview_reroll": {
+      "label": "Preview reroll",
+      "description": "The preview was rerolled.",
+      "props": {
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "ollama_database_seed": {
+      "label": "Ollama database seed",
+      "description": "The Ollama database seed switch was changed.",
+      "props": {
+        "enabled": {},
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "designer_role_saved": {
+      "label": "Designer role saved",
+      "description": "The designer role was saved.",
+      "props": {
+        "custom": {},
+        "chars": {
+          "unit": "characters"
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "theme": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    }
+  },
+  "props": {
+    "seconds": {
+      "label": "Seconds",
+      "type": "number",
+      "unit": "seconds",
+      "summary": "average"
+    },
+    "panel": {
+      "label": "Panel",
+      "type": "string",
+      "values": {
+        "settings": "Settings",
+        "library": "Library",
+        "wizard": "Wizard",
+        "design_progress": "Design progress",
+        "sournd": "Sournd",
+        "randomise": "Randomise",
+        "activation": "Activation",
+        "apaquestion": "Apaquestion",
+        "confirm": "Confirm",
+        "consent": "Consent",
+        "creditsagreement": "Creditsagreement",
+        "freedoors": "Freedoors",
+        "home": "Home",
+        "lang": "Lang",
+        "linkwait": "Linkwait",
+        "listen": "Listen",
+        "onboarding": "Onboarding",
+        "supportnudge": "Supportnudge",
+        "takes": "Takes",
+        "terms": "Terms"
+      }
+    },
+    "control": {
+      "label": "Control",
+      "type": "string",
+      "description": "Registry parameter IDs, as control_changed carries them. A macro dial arrives as Macro: and the name its card wears, so macros are not listed here; the picture counts them together.",
+      "values": {
+        "osc1.wave": "OSC 1 WAVE",
+        "osc2.wave": "OSC 2 WAVE",
+        "osc3.wave": "OSC 3 WAVE",
+        "osc1.octave": "OSC 1 OCT",
+        "osc2.octave": "OSC 2 OCT",
+        "osc3.octave": "OSC 3 OCT",
+        "osc1.detune_cents": "OSC 1 DETUNE (ct)",
+        "osc2.detune_cents": "OSC 2 DETUNE (ct)",
+        "osc3.detune_cents": "OSC 3 DETUNE (ct)",
+        "osc1.pw": "OSC 1 PW",
+        "osc2.pw": "OSC 2 PW",
+        "osc3.pw": "OSC 3 PW",
+        "osc1.level": "OSC 1 LEVEL",
+        "osc2.level": "OSC 2 LEVEL",
+        "osc3.level": "OSC 3 LEVEL",
+        "osc1.unison": "OSC 1 UNISON",
+        "osc2.unison": "OSC 2 UNISON",
+        "osc3.unison": "OSC 3 UNISON",
+        "osc1.unison_detune_cents": "OSC 1 SPREAD (ct)",
+        "osc2.unison_detune_cents": "OSC 2 SPREAD (ct)",
+        "osc3.unison_detune_cents": "OSC 3 SPREAD (ct)",
+        "osc1.ratio": "OSC 1 RATIO (x)",
+        "osc2.ratio": "OSC 2 RATIO (x)",
+        "osc3.ratio": "OSC 3 RATIO (x)",
+        "osc1.fm_from": "OSC 1 FM FROM",
+        "osc2.fm_from": "OSC 2 FM FROM",
+        "osc3.fm_from": "OSC 3 FM FROM",
+        "osc1.fm_index": "OSC 1 FM INDEX",
+        "osc2.fm_index": "OSC 2 FM INDEX",
+        "osc3.fm_index": "OSC 3 FM INDEX",
+        "osc1.fm_env": "OSC 1 FM ENV",
+        "osc2.fm_env": "OSC 2 FM ENV",
+        "osc3.fm_env": "OSC 3 FM ENV",
+        "osc1.feedback": "OSC 1 FEEDBACK",
+        "osc2.feedback": "OSC 2 FEEDBACK",
+        "osc3.feedback": "OSC 3 FEEDBACK",
+        "osc2.sync": "OSC 2 SYNC",
+        "osc3.sync": "OSC 3 SYNC",
+        "osc2.ring": "OSC 2 RING",
+        "osc3.ring": "OSC 3 RING",
+        "osc1.invert": "OSC 1 PHASE",
+        "osc2.invert": "OSC 2 PHASE",
+        "osc3.invert": "OSC 3 PHASE",
+        "osc1.morph": "OSC 1 MORPH",
+        "osc2.morph": "OSC 2 MORPH",
+        "osc3.morph": "OSC 3 MORPH",
+        "osc1.morph_to": "OSC 1 MORPH TO",
+        "osc2.morph_to": "OSC 2 MORPH TO",
+        "osc3.morph_to": "OSC 3 MORPH TO",
+        "oscs.count": "OSC 1 OSCS",
+        "granular.root_midi": "GRANULAR ROOT NOTE (MIDI)",
+        "granular.grain_ms": "GRANULAR GRAIN LENGTH (ms)",
+        "granular.density": "GRANULAR DENSITY (/s)",
+        "granular.scan": "GRANULAR SCAN",
+        "granular.spread": "GRANULAR SPREAD",
+        "granular.pitch_spray": "GRANULAR PITCH SPRAY (st)",
+        "granular.reverse": "GRANULAR REVERSE",
+        "granular.speed": "GRANULAR SPEED (x)",
+        "granular.jitter": "GRANULAR JITTER",
+        "granular.window": "GRANULAR WINDOW",
+        "tune.semis": "TRANSPOSE PITCH (st)",
+        "tune.cents": "TRANSPOSE CENTS (c)",
+        "tune.blend": "TRANSPOSE BLEND",
+        "sub.wave": "SUB SUB WAVE",
+        "sub.octave": "SUB SUB OCT",
+        "sub.level": "SUB SUB",
+        "noise": "SUB NOISE",
+        "filter.type": "FILTER TYPE",
+        "filter.on": "FILTER on/off",
+        "filter.cutoff_hz": "FILTER CUTOFF (Hz)",
+        "filter.res": "FILTER RES",
+        "filter.env_amount": "FILTER ENV",
+        "filter.key_track": "FILTER KEY",
+        "filter.drive": "FILTER DRIVE",
+        "amp_env.a_ms": "AMP ENV ATTACK (ms)",
+        "filter_env.a_ms": "FILTER ENV ATTACK (ms)",
+        "amp_env.d_ms": "AMP ENV DECAY (ms)",
+        "filter_env.d_ms": "FILTER ENV DECAY (ms)",
+        "amp_env.s": "AMP ENV SUSTAIN",
+        "filter_env.s": "FILTER ENV SUSTAIN",
+        "amp_env.r_ms": "AMP ENV RELEASE (ms)",
+        "filter_env.r_ms": "FILTER ENV RELEASE (ms)",
+        "pitch_env.a_ms": "PITCH ENV ATTACK (ms)",
+        "pitch_env.d_ms": "PITCH ENV DECAY (ms)",
+        "pitch_env.s": "PITCH ENV SUSTAIN",
+        "pitch_env.r_ms": "PITCH ENV RELEASE (ms)",
+        "pitch_env.amount_semis": "PITCH ENV AMOUNT (st)",
+        "pitch_env.dest": "PITCH ENV DEST",
+        "filter2.on": "FILTER 2 on/off",
+        "filter2.type": "FILTER 2 TYPE",
+        "filter2.cutoff_hz": "FILTER 2 CUTOFF (Hz)",
+        "filter2.res": "FILTER 2 RES",
+        "filter2.key_track": "FILTER 2 KEY",
+        "filter2.routing": "FILTER 2 ROUTING",
+        "lfo1.shape": "LFO 1 SHAPE",
+        "lfo2.shape": "LFO 2 SHAPE",
+        "lfo3.shape": "LFO 3 SHAPE",
+        "lfo1.rate_hz": "LFO 1 RATE (Hz)",
+        "lfo2.rate_hz": "LFO 2 RATE (Hz)",
+        "lfo3.rate_hz": "LFO 3 RATE (Hz)",
+        "lfo1.sync": "LFO 1 SYNC",
+        "lfo2.sync": "LFO 2 SYNC",
+        "lfo3.sync": "LFO 3 SYNC",
+        "lfo1.keytrack": "LFO 1 KEY",
+        "lfo2.keytrack": "LFO 2 KEY",
+        "lfo3.keytrack": "LFO 3 KEY",
+        "lfo1.dest": "LFO 1 DEST",
+        "lfo2.dest": "LFO 2 DEST",
+        "lfo3.dest": "LFO 3 DEST",
+        "lfo1.amount": "LFO 1 AMOUNT",
+        "lfo2.amount": "LFO 2 AMOUNT",
+        "lfo3.amount": "LFO 3 AMOUNT",
+        "lfo1.delay_ms": "LFO 1 DELAY (ms)",
+        "lfo2.delay_ms": "LFO 2 DELAY (ms)",
+        "lfo3.delay_ms": "LFO 3 DELAY (ms)",
+        "glide_ms": "VOICE GLIDE (ms)",
+        "mono": "VOICE MONO",
+        "velocity_to.amp": "VOICE VEL>AMP",
+        "velocity_to.cutoff": "VOICE VEL>CUT",
+        "voicing.bend_range": "VOICE BEND RANGE (st)",
+        "fx.chorus.on": "CHORUS CHORUS",
+        "fx.chorus.rate_hz": "CHORUS RATE (Hz)",
+        "fx.chorus.depth_ms": "CHORUS DEPTH (ms)",
+        "fx.chorus.mix": "CHORUS MIX",
+        "fx.delay.on": "DELAY DELAY",
+        "fx.delay.time_ms": "DELAY TIME (ms)",
+        "fx.delay.feedback": "DELAY FEEDBACK",
+        "fx.delay.mix": "DELAY MIX",
+        "fx.delay.sync": "DELAY SYNC",
+        "ir.mix": "IR IR MIX",
+        "ir.blend": "IR BLEND",
+        "ir.pre_gain": "IR IR DRIVE (dB)",
+        "analogue.amount": "ANALOGUE ANALOGUE (%)",
+        "analogue.voice": "ANALOGUE VOICE",
+        "fx.br108.on": "BR108 BR108",
+        "fx.br108.channel": "BR108 CHANNEL",
+        "fx.br108.colour": "BR108 COLOUR (%)",
+        "fx.br108.warmth": "BR108 WARMTH",
+        "fx.br108.lo_db": "BR108 LO (dB)",
+        "fx.br108.mid_db": "BR108 MID (dB)",
+        "fx.br108.mid_hz": "BR108 MID HZ",
+        "fx.br108.hi_db": "BR108 HI (dB)",
+        "fx.br108.drive": "BR108 DRIVE (%)",
+        "fx.octave.on": "OCTAVE OCTAVER",
+        "fx.octave.dir": "OCTAVE OCTAVE",
+        "fx.octave.mix": "OCTAVE OCTAVE",
+        "fx.flange.on": "FLANGE FLANGE",
+        "fx.flange.amount": "FLANGE AMOUNT",
+        "fx.flange.rate_hz": "FLANGE RATE (Hz)",
+        "fx.phaser.on": "PHASER PHASER",
+        "fx.phaser.amount": "PHASER AMOUNT",
+        "fx.phaser.rate_hz": "PHASER RATE (Hz)",
+        "fx.fuzz.on": "FUZZ FUZZ",
+        "fx.fuzz.amount": "FUZZ AMOUNT",
+        "fx.fuzz.bite": "FUZZ BITE",
+        "fx.fuzz.low": "FUZZ LOW",
+        "fx.fuzz.body": "FUZZ BODY",
+        "fx.fuzz.level_db": "FUZZ FUZZ LEVEL (dB)",
+        "fx.crush.on": "CRUSH BIT CRUSH",
+        "fx.crush.bits": "CRUSH BITS",
+        "fx.crush.rate": "CRUSH RATE (x)",
+        "fx.formant.on": "FORMANT FORMANT",
+        "fx.formant.vowel_a": "FORMANT VOWEL 1",
+        "fx.formant.vowel_b": "FORMANT VOWEL 2",
+        "fx.formant.morph": "FORMANT MORPH",
+        "fx.formant.amount": "FORMANT MIX",
+        "fx.formant.res": "FORMANT RES",
+        "fx.formant.shift": "FORMANT SHIFT (st)",
+        "fx.comp.on": "COMPRESSOR COMPRESSOR",
+        "fx.comp.amount": "COMPRESSOR AMOUNT",
+        "fx.comp.attack_ms": "COMPRESSOR ATTACK (ms)",
+        "fx.comp.release_ms": "COMPRESSOR RELEASE (ms)",
+        "fx.reverb.on": "REVERB REVERB",
+        "fx.reverb.mix": "REVERB MIX",
+        "fx.reverb.size": "REVERB SIZE",
+        "fx.reverb.damp": "REVERB DAMP",
+        "fx.ott.on": "OTT OTT",
+        "fx.ott.depth": "OTT DEPTH",
+        "fx.ott.time": "OTT TIME",
+        "fx.fold.on": "FOLD FOLD",
+        "fx.fold.amount": "FOLD AMOUNT",
+        "fx.fold.shape": "FOLD SHAPE",
+        "fx.blend": "POST BLEND",
+        "mix.gain_db": "MIX GAIN (dB)",
+        "mix.pan": "MIX PAN",
+        "mix.width": "MIX WIDTH",
+        "mix.width_mode": "MIX WIDTH MODE",
+        "mix.limit_db": "MIX LIMITER (dB)"
+      }
+    },
+    "value": {
+      "label": "Value",
+      "type": "number"
+    },
+    "source": {
+      "label": "Source",
+      "type": "string"
+    },
+    "on": {
+      "label": "On",
+      "type": "number"
+    },
+    "right": {
+      "label": "Right",
+      "type": "number"
+    },
+    "ui_lang": {
+      "label": "Ui lang",
+      "type": "string"
+    },
+    "theme": {
+      "label": "Theme",
+      "type": "string"
+    },
+    "choice": {
+      "label": "Choice",
+      "type": "number"
+    },
+    "reason": {
+      "label": "Reason",
+      "type": "string"
+    },
+    "target": {
+      "label": "Link",
+      "type": "string",
+      "values": {
+        "apa-terms": "Apa terms",
+        "apa-terms-card": "Apa terms card",
+        "feedback": "Feedback",
+        "listen-menu": "Listen menu",
+        "listen-spotify": "Listen spotify",
+        "listen-apple": "Listen apple",
+        "listen-youtube": "Listen youtube",
+        "manual": "Manual",
+        "privacy": "Privacy",
+        "report-issue": "Report issue",
+        "subscribe": "Subscribe",
+        "support": "Support",
+        "survey": "Survey",
+        "tokens": "Tokens",
+        "update-download": "Update download",
+        "waveform-analyser": "Waveform analyser",
+        "latest-music": "Latest music",
+        "instagram": "Instagram",
+        "tiktok": "Tiktok",
+        "youtube": "Youtube",
+        "spotify": "Spotify",
+        "site": "Site"
+      }
+    },
+    "how": {
+      "label": "How",
+      "type": "string"
+    },
+    "dest": {
+      "label": "Dest",
+      "type": "number"
+    },
+    "takes": {
+      "label": "Takes",
+      "type": "number"
+    },
+    "low": {
+      "label": "Low",
+      "type": "number"
+    },
+    "octaves": {
+      "label": "Octaves",
+      "type": "number"
+    },
+    "height": {
+      "label": "Height",
+      "type": "number"
+    },
+    "drafted": {
+      "label": "Drafted",
+      "type": "boolean"
+    },
+    "open": {
+      "label": "Open",
+      "type": "boolean"
+    },
+    "mode": {
+      "label": "Mode",
+      "type": "string"
+    },
+    "kind": {
+      "label": "Kind",
+      "type": "number"
+    },
+    "provider": {
+      "label": "Provider",
+      "type": "string"
+    },
+    "tab": {
+      "label": "Tab",
+      "type": "number"
+    },
+    "synthesis": {
+      "label": "Synthesis",
+      "type": "number"
+    },
+    "effects": {
+      "label": "Effects",
+      "type": "number"
+    },
+    "appearance": {
+      "label": "Appearance",
+      "type": "string"
+    },
+    "action": {
+      "label": "Action",
+      "type": "string"
+    },
+    "rows": {
+      "label": "Rows",
+      "type": "number"
+    },
+    "whole_engine": {
+      "label": "Whole engine",
+      "type": "number"
+    },
+    "version": {
+      "label": "Version",
+      "type": "number"
+    },
+    "parameter": {
+      "label": "Parameter",
+      "type": "string"
+    },
+    "gesture": {
+      "label": "Gesture",
+      "type": "string"
+    },
+    "ref": {
+      "label": "Ref",
+      "type": "string"
+    },
+    "param": {
+      "label": "Param",
+      "type": "string"
+    },
+    "group": {
+      "label": "Group",
+      "type": "string"
+    },
+    "macro": {
+      "label": "Macro",
+      "type": "string"
+    },
+    "effect": {
+      "label": "Effect",
+      "type": "string"
+    },
+    "voice": {
+      "label": "Voice",
+      "type": "number"
+    },
+    "has_run": {
+      "label": "Has run",
+      "type": "boolean"
+    },
+    "again": {
+      "label": "Again",
+      "type": "number"
+    },
+    "agreed": {
+      "label": "Agreed",
+      "type": "number"
+    },
+    "app": {
+      "label": "App",
+      "type": "boolean"
+    },
+    "tokens": {
+      "label": "Tokens",
+      "type": "boolean"
+    },
+    "own_key": {
+      "label": "Own key",
+      "type": "boolean"
+    },
+    "local": {
+      "label": "Local",
+      "type": "boolean"
+    },
+    "words": {
+      "label": "Words",
+      "type": "boolean"
+    },
+    "intensity": {
+      "label": "Intensity",
+      "type": "number"
+    },
+    "role": {
+      "label": "Role",
+      "type": "number"
+    },
+    "parts": {
+      "label": "Parts",
+      "type": "string"
+    },
+    "take": {
+      "label": "Take",
+      "type": "number"
+    },
+    "of": {
+      "label": "Of",
+      "type": "number"
+    },
+    "type": {
+      "label": "Type",
+      "type": "string"
+    },
+    "matched": {
+      "label": "Matched",
+      "type": "number"
+    },
+    "revision": {
+      "label": "Revision",
+      "type": "number"
+    },
+    "row": {
+      "label": "Row",
+      "type": "number"
+    },
+    "family": {
+      "label": "Family",
+      "type": "string"
+    },
+    "vote": {
+      "label": "Vote",
+      "type": "number"
+    },
+    "ok": {
+      "label": "Ok",
+      "type": "number"
+    },
+    "down": {
+      "label": "Down",
+      "type": "number"
+    },
+    "up": {
+      "label": "Up",
+      "type": "number"
+    },
+    "rating": {
+      "label": "Rating",
+      "type": "number"
+    },
+    "final": {
+      "label": "Final",
+      "type": "number"
+    },
+    "feedback": {
+      "label": "Feedback",
+      "type": "number"
+    },
+    "style": {
+      "label": "Style",
+      "type": "number"
+    },
+    "bars": {
+      "label": "Bars",
+      "type": "number"
+    },
+    "bpm": {
+      "label": "Bpm",
+      "type": "number"
+    },
+    "token": {
+      "label": "Token",
+      "type": "number"
+    },
+    "lang": {
+      "label": "Lang",
+      "type": "string"
+    },
+    "kept": {
+      "label": "Kept",
+      "type": "boolean"
+    },
+    "touched": {
+      "label": "Touched",
+      "type": "boolean"
+    },
+    "block": {
+      "label": "Block",
+      "type": "string"
+    },
+    "position": {
+      "label": "Position",
+      "type": "number"
+    },
+    "folded": {
+      "label": "Folded",
+      "type": "number"
+    },
+    "section": {
+      "label": "Section",
+      "type": "string"
+    },
+    "osc": {
+      "label": "Osc",
+      "type": "number"
+    },
+    "mask": {
+      "label": "Mask",
+      "type": "number"
+    },
+    "enabled": {
+      "label": "Enabled",
+      "type": "boolean"
+    },
+    "custom": {
+      "label": "Custom",
+      "type": "boolean"
+    },
+    "chars": {
+      "label": "Chars",
+      "type": "number"
+    },
+    "fmt": {
+      "label": "Fmt",
+      "description": "Plugin format the instance runs as (JUCE wrapper type description)",
+      "type": "string"
+    },
+    "out": {
+      "label": "Output level, 1 decimal",
+      "type": "number",
+      "unit": "dB",
+      "summary": "average"
+    },
+    "r0_family": {
+      "label": "Row 1 sound family",
+      "type": "string",
+      "description": "Sound family of row 1 Arrives as \"other\" on this project: the plugin does not pass this text on.",
+      "values": {
+        "other": "Not passed on"
+      }
+    },
+    "r1_family": {
+      "label": "Row 2 sound family",
+      "type": "string",
+      "description": "Sound family of row 2 Arrives as \"other\" on this project: the plugin does not pass this text on.",
+      "values": {
+        "other": "Not passed on"
+      }
+    },
+    "r2_family": {
+      "label": "Row 3 sound family",
+      "type": "string",
+      "description": "Sound family of row 3 Arrives as \"other\" on this project: the plugin does not pass this text on.",
+      "values": {
+        "other": "Not passed on"
+      }
+    },
+    "r3_family": {
+      "label": "Row 4 sound family",
+      "type": "string",
+      "description": "Sound family of row 4 Arrives as \"other\" on this project: the plugin does not pass this text on.",
+      "values": {
+        "other": "Not passed on"
+      }
+    },
+    "r4_family": {
+      "label": "Row 5 sound family",
+      "type": "string",
+      "description": "Sound family of row 5 Arrives as \"other\" on this project: the plugin does not pass this text on.",
+      "values": {
+        "other": "Not passed on"
+      }
+    },
+    "r5_family": {
+      "label": "Row 6 sound family",
+      "type": "string",
+      "description": "Sound family of row 6 Arrives as \"other\" on this project: the plugin does not pass this text on.",
+      "values": {
+        "other": "Not passed on"
+      }
+    },
+    "r6_family": {
+      "label": "Row 7 sound family",
+      "type": "string",
+      "description": "Sound family of row 7 Arrives as \"other\" on this project: the plugin does not pass this text on.",
+      "values": {
+        "other": "Not passed on"
+      }
+    },
+    "r7_family": {
+      "label": "Row 8 sound family",
+      "type": "string",
+      "description": "Sound family of row 8 Arrives as \"other\" on this project: the plugin does not pass this text on.",
+      "values": {
+        "other": "Not passed on"
+      }
+    },
+    "r0_oscs": {
+      "label": "Row 1 oscillators",
+      "type": "number",
+      "unit": "count 1-3",
+      "summary": "average"
+    },
+    "r1_oscs": {
+      "label": "Row 2 oscillators",
+      "type": "number",
+      "unit": "count 1-3",
+      "summary": "average"
+    },
+    "r2_oscs": {
+      "label": "Row 3 oscillators",
+      "type": "number",
+      "unit": "count 1-3",
+      "summary": "average"
+    },
+    "r3_oscs": {
+      "label": "Row 4 oscillators",
+      "type": "number",
+      "unit": "count 1-3",
+      "summary": "average"
+    },
+    "r4_oscs": {
+      "label": "Row 5 oscillators",
+      "type": "number",
+      "unit": "count 1-3",
+      "summary": "average"
+    },
+    "r5_oscs": {
+      "label": "Row 6 oscillators",
+      "type": "number",
+      "unit": "count 1-3",
+      "summary": "average"
+    },
+    "r6_oscs": {
+      "label": "Row 7 oscillators",
+      "type": "number",
+      "unit": "count 1-3",
+      "summary": "average"
+    },
+    "r7_oscs": {
+      "label": "Row 8 oscillators",
+      "type": "number",
+      "unit": "count 1-3",
+      "summary": "average"
+    },
+    "r0_filter": {
+      "label": "Row 1 filter type",
+      "type": "number",
+      "values": {
+        "0": "LP24",
+        "1": "LP12",
+        "2": "HP12",
+        "3": "BP12"
+      },
+      "summary": "breakdown"
+    },
+    "r1_filter": {
+      "label": "Row 2 filter type",
+      "type": "number",
+      "values": {
+        "0": "LP24",
+        "1": "LP12",
+        "2": "HP12",
+        "3": "BP12"
+      },
+      "summary": "breakdown"
+    },
+    "r2_filter": {
+      "label": "Row 3 filter type",
+      "type": "number",
+      "values": {
+        "0": "LP24",
+        "1": "LP12",
+        "2": "HP12",
+        "3": "BP12"
+      },
+      "summary": "breakdown"
+    },
+    "r3_filter": {
+      "label": "Row 4 filter type",
+      "type": "number",
+      "values": {
+        "0": "LP24",
+        "1": "LP12",
+        "2": "HP12",
+        "3": "BP12"
+      },
+      "summary": "breakdown"
+    },
+    "r4_filter": {
+      "label": "Row 5 filter type",
+      "type": "number",
+      "values": {
+        "0": "LP24",
+        "1": "LP12",
+        "2": "HP12",
+        "3": "BP12"
+      },
+      "summary": "breakdown"
+    },
+    "r5_filter": {
+      "label": "Row 6 filter type",
+      "type": "number",
+      "values": {
+        "0": "LP24",
+        "1": "LP12",
+        "2": "HP12",
+        "3": "BP12"
+      },
+      "summary": "breakdown"
+    },
+    "r6_filter": {
+      "label": "Row 7 filter type",
+      "type": "number",
+      "values": {
+        "0": "LP24",
+        "1": "LP12",
+        "2": "HP12",
+        "3": "BP12"
+      },
+      "summary": "breakdown"
+    },
+    "r7_filter": {
+      "label": "Row 8 filter type",
+      "type": "number",
+      "values": {
+        "0": "LP24",
+        "1": "LP12",
+        "2": "HP12",
+        "3": "BP12"
+      },
+      "summary": "breakdown"
+    },
+    "r0_cutoff": {
+      "label": "Row 1 filter cutoff",
+      "type": "number",
+      "unit": "Hz",
+      "summary": "average"
+    },
+    "r1_cutoff": {
+      "label": "Row 2 filter cutoff",
+      "type": "number",
+      "unit": "Hz",
+      "summary": "average"
+    },
+    "r2_cutoff": {
+      "label": "Row 3 filter cutoff",
+      "type": "number",
+      "unit": "Hz",
+      "summary": "average"
+    },
+    "r3_cutoff": {
+      "label": "Row 4 filter cutoff",
+      "type": "number",
+      "unit": "Hz",
+      "summary": "average"
+    },
+    "r4_cutoff": {
+      "label": "Row 5 filter cutoff",
+      "type": "number",
+      "unit": "Hz",
+      "summary": "average"
+    },
+    "r5_cutoff": {
+      "label": "Row 6 filter cutoff",
+      "type": "number",
+      "unit": "Hz",
+      "summary": "average"
+    },
+    "r6_cutoff": {
+      "label": "Row 7 filter cutoff",
+      "type": "number",
+      "unit": "Hz",
+      "summary": "average"
+    },
+    "r7_cutoff": {
+      "label": "Row 8 filter cutoff",
+      "type": "number",
+      "unit": "Hz",
+      "summary": "average"
+    },
+    "r0_res": {
+      "label": "Row 1 resonance",
+      "description": "Filter resonance of row 1, 1 decimal (value is 0..0.98 so it rounds coarsely)",
+      "type": "number",
+      "summary": "average"
+    },
+    "r1_res": {
+      "label": "Row 2 resonance",
+      "description": "Filter resonance of row 2, 1 decimal (value is 0..0.98 so it rounds coarsely)",
+      "type": "number",
+      "summary": "average"
+    },
+    "r2_res": {
+      "label": "Row 3 resonance",
+      "description": "Filter resonance of row 3, 1 decimal (value is 0..0.98 so it rounds coarsely)",
+      "type": "number",
+      "summary": "average"
+    },
+    "r3_res": {
+      "label": "Row 4 resonance",
+      "description": "Filter resonance of row 4, 1 decimal (value is 0..0.98 so it rounds coarsely)",
+      "type": "number",
+      "summary": "average"
+    },
+    "r4_res": {
+      "label": "Row 5 resonance",
+      "description": "Filter resonance of row 5, 1 decimal (value is 0..0.98 so it rounds coarsely)",
+      "type": "number",
+      "summary": "average"
+    },
+    "r5_res": {
+      "label": "Row 6 resonance",
+      "description": "Filter resonance of row 6, 1 decimal (value is 0..0.98 so it rounds coarsely)",
+      "type": "number",
+      "summary": "average"
+    },
+    "r6_res": {
+      "label": "Row 7 resonance",
+      "description": "Filter resonance of row 7, 1 decimal (value is 0..0.98 so it rounds coarsely)",
+      "type": "number",
+      "summary": "average"
+    },
+    "r7_res": {
+      "label": "Row 8 resonance",
+      "description": "Filter resonance of row 8, 1 decimal (value is 0..0.98 so it rounds coarsely)",
+      "type": "number",
+      "summary": "average"
+    },
+    "r0_gain": {
+      "label": "Row 1 trim gain",
+      "type": "number",
+      "unit": "dB",
+      "summary": "average"
+    },
+    "r1_gain": {
+      "label": "Row 2 trim gain",
+      "type": "number",
+      "unit": "dB",
+      "summary": "average"
+    },
+    "r2_gain": {
+      "label": "Row 3 trim gain",
+      "type": "number",
+      "unit": "dB",
+      "summary": "average"
+    },
+    "r3_gain": {
+      "label": "Row 4 trim gain",
+      "type": "number",
+      "unit": "dB",
+      "summary": "average"
+    },
+    "r4_gain": {
+      "label": "Row 5 trim gain",
+      "type": "number",
+      "unit": "dB",
+      "summary": "average"
+    },
+    "r5_gain": {
+      "label": "Row 6 trim gain",
+      "type": "number",
+      "unit": "dB",
+      "summary": "average"
+    },
+    "r6_gain": {
+      "label": "Row 7 trim gain",
+      "type": "number",
+      "unit": "dB",
+      "summary": "average"
+    },
+    "r7_gain": {
+      "label": "Row 8 trim gain",
+      "type": "number",
+      "unit": "dB",
+      "summary": "average"
+    },
+    "r0_on": {
+      "label": "Row 1 switched on",
+      "type": "number",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "summary": "breakdown"
+    },
+    "r1_on": {
+      "label": "Row 2 switched on",
+      "type": "number",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "summary": "breakdown"
+    },
+    "r2_on": {
+      "label": "Row 3 switched on",
+      "type": "number",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "summary": "breakdown"
+    },
+    "r3_on": {
+      "label": "Row 4 switched on",
+      "type": "number",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "summary": "breakdown"
+    },
+    "r4_on": {
+      "label": "Row 5 switched on",
+      "type": "number",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "summary": "breakdown"
+    },
+    "r5_on": {
+      "label": "Row 6 switched on",
+      "type": "number",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "summary": "breakdown"
+    },
+    "r6_on": {
+      "label": "Row 7 switched on",
+      "type": "number",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "summary": "breakdown"
+    },
+    "r7_on": {
+      "label": "Row 8 switched on",
+      "type": "number",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "summary": "breakdown"
+    },
+    "rows_with_ir": {
+      "label": "Rows using an impulse response",
+      "type": "number",
+      "unit": "count",
+      "summary": "average"
+    },
+    "rows_with_slots": {
+      "label": "Rows with at least one slot",
+      "type": "number",
+      "unit": "count",
+      "summary": "average"
+    },
+    "macros": {
+      "label": "Total macros across rows",
+      "type": "number",
+      "unit": "count",
+      "summary": "average"
+    },
+    "macros_off": {
+      "label": "Macros switched off",
+      "type": "number",
+      "unit": "count",
+      "summary": "average"
+    }
+  }
+}
