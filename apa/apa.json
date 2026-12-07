@@ -1,6 +1,14 @@
 {
   "$schema": "https://raw.githubusercontent.com/sournd/open-plugin-analytics/main/schema/apa.schema.json",
   "spec": "0.1",
+  "products": {
+    "box-of-synths": {
+      "name": "Box Of Synths",
+      "description": "A synth that designs the sound you type.",
+      "url": "https://boxofsynths.com",
+      "icon": "box-of-synths-icon.png"
+    }
+  },
   "developer": {
     "name": "Box Of Rules",
     "about": "Audio plugins, instruments and host add-ons.",
