@@ -458,6 +458,7 @@
       "name": "Focus",
       "description": "Remove the peripherals: a free hypermono plugin, made with Goghini.",
       "url": "https://plugins.boxofrules.com/plugins/focus",
+      "icon": "focus-icon.png",
       "images": [
         {
           "file": "images/focus-main.png",
