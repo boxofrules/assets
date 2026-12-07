@@ -36,6 +36,19 @@
           "caption": "Main view"
         }
       ]
+    },
+    "bass-betterer": {
+      "name": "Bass Better-er",
+      "description": "The first version of what became Box Of Bass: studio bass from one DI signal.",
+      "url": "https://github.com/boxofrules/bass-betterer",
+      "icon": "bass-betterer-icon.png",
+      "images": [
+        {
+          "file": "images/bass-betterer-main.png",
+          "alt": "The Bass Better-er interface: nine channel strips, input, glue and output.",
+          "caption": "Main view"
+        }
+      ]
     }
   },
   "developer": {
