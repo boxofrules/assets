@@ -1,5 +1,11 @@
 # @boxofrules/assets changelog
 
+## 1.8.0 (27 Dec 2026)
+
+- **Le Onde (with Rob Campkin)**: `products/music/le-onde/cover.jpg` with its `.min` and `.webp` siblings, the cover boxofrules.com serves. The Box Of Synths app loads the covers under "Latest music" from here.
+- **Icons for Picking Fingers, BR108 and Focus**: `icon-1024.png` and its siblings in each plugin's current version and in `latest/`.
+- **`apa/`**: what Audio Plugin Analytics shows about Box Of Rules and its plugins (team details, icons, screenshots, the controls on each picture, event names).
+
 ## 1.7.3 (6 Dec 2026)
 
 - **Box Of Bass 1.4.0**: `products/plugins/box-of-bass/1.4.0/` (and `latest/`). New: `ui.png` (main view), `gallery-guitar.png`, `gallery-simple.png` and `gallery-phase.png`, shot from the released 1.4.0 plug-in in LUNA with a bass DI playing (live meters and spectrum, the IMPEDANCE fader at 57 percent), at 2x (2002x1240); and `icon-1024.png`, the new 1.4 app icon. `anagram.png`, `og.jpg`, `band.jpg`, `instagram-1080x1350.png` and `demo.jpg` are carried over from 1.2.2 unchanged. Each with its `.min` and `.webp` siblings.

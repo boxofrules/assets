@@ -547,6 +547,13 @@
     },
     "music": {
       "$comment": "Official cover art for the Box Of Rules band's singles and EPs, one canonical square cover per release, taken from what boxofrules.com serves today (or the artist's full-resolution master where one was supplied and matches). Slugs match the `releases` table (Bor\\Plugins\\Models\\Release) in website-boxofrules.com. Never a crop, a recolour, or a screenshot of a streaming page; add a release by adding its slug here and its cover under products/music/<slug>/.",
+      "le-onde": {
+        "title": "Le Onde (with Rob Campkin)",
+        "type": "single",
+        "release_date": "2026-10-28",
+        "dir": "products/music/le-onde/",
+        "cover": "cover.jpg"
+      },
       "tax-wealth-not-work": {
         "title": "Tax Wealth, Not Work",
         "type": "single",
