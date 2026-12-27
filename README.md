@@ -48,6 +48,7 @@ index.js                tokens, manifest, mark(), product() and musicCover() res
 
 | Slug | Release | Type |
 |---|---|---|
+| `le-onde` | Le Onde (with Rob Campkin) | Single |
 | `tax-wealth-not-work` | Tax Wealth, Not Work | Single |
 | `real-fake-paradise` | Real Fake Paradise (Elias Kopp ft. Box Of Rules) | Single |
 | `regrets-whats-next` | Regrets (What's Next?) | Single |
